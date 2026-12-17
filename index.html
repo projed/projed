@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projed | Erdinç Dönmez - Öğrenci Kaynak ve Eğitim Portalı</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Dark Mode & Custom Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Üst Menü (Navbar) -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#anasayfa" class="flex items-center gap-2 font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center shadow-md">
+                        P
+                    </span>
+                    <span>projed<span class="text-indigo-600 dark:text-indigo-400">.</span></span>
+                </a>
+
+                <!-- Masaüstü Menü -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+                    <a href="#hakkimda" class="text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">Hakkımda</a>
+                    <a href="#kaynaklar" class="text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">Kaynaklar & Dersler</a>
+                    <a href="#projeler" class="text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">Projeler & Duyurular</a>
+                    <a href="#iletisim" class="text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">İletişim</a>
+                </nav>
+
+                <!-- Sağ Butonlar (Tema & Mobil Menü) -->
+                <div class="flex items-center gap-2">
+                    <!-- Koyu/Açık Tema Butonu -->
+                    <button id="themeToggle" type="button" aria-label="Temayı değiştir"
+                        class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <!-- Güneş İkonu (Koyu temada görünür) -->
+                        <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <!-- Ay İkonu (Açık temada görünür) -->
+                        <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Mobil Menü Butonu -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Menüyü aç"
+                        class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobil Menü İçeriği -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+                <nav class="flex flex-col gap-2 text-sm font-medium">
+                    <a href="#hakkimda" class="mobile-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Hakkımda</a>
+                    <a href="#kaynaklar" class="mobile-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Kaynaklar & Dersler</a>
+                    <a href="#projeler" class="mobile-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Projeler & Duyurular</a>
+                    <a href="#iletisim" class="mobile-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">İletişim</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Bölümü -->
+        <section id="anasayfa" class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+            <div class="absolute inset-0 -z-10 opacity-30 dark:opacity-20 pointer-events-none">
+                <div class="absolute top-0 left-1/4 w-72 h-72 bg-indigo-400 rounded-full mix-blend-multiply filter blur-3xl"></div>
+                <div class="absolute bottom-0 right-1/4 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl"></div>
+            </div>
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                    projed.github.io/projed
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-6">
+                    Öğrenciler İçin <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">Eğitim, Kod & Kaynak</span> Merkezi
+                </h1>
+                <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-300 mb-10 leading-relaxed">
+                    Ders notları, uygulamalı projeler, kod örnekleri ve güncel duyurular tek bir çatı altında. Öğrenme yolculuğunuzda ihtiyacınız olan tüm materyallere buradan kolayca ulaşabilirsiniz.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="#kaynaklar" class="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5">
+                        Kaynakları Keşfet
+                    </a>
+                    <a href="#hakkimda" class="px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold border border-slate-200 dark:border-slate-700 transition-all">
+                        Eğitmen Hakkında
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hakkımda / Eğitmen Bölümü -->
+        <section id="hakkimda" class="py-16 sm:py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Profil Kartı -->
+                    <div class="lg:col-span-5 flex flex-col items-center text-center p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <img
+                            src="https://placehold.co/240x240/4f46e5/ffffff?text=ED"
+                            alt="Erdinç Dönmez"
+                            onerror="this.src='https://placehold.co/240x240/4f46e5/ffffff?text=ED'"
+                            class="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover ring-4 ring-indigo-500/20 shadow-lg mb-5"
+                        >
+                        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Erdinç Dönmez</h2>
+                        <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400 mt-1">[Unvan / Branş Bilgisi Ekleyin]</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">[Kurum / Okul / Şehir Bilgisi]</p>
+                        <div class="flex flex-wrap justify-center gap-2 mt-5">
+                            <span class="px-3 py-1 text-xs font-medium rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">Eğitmen</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">Açık Kaynak</span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Proje Geliştirme</span>
+                        </div>
+                    </div>
+
+                    <!-- Biyografi / Detaylar -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Hakkımda / Eğitmen</h3>
+                            <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Merhaba, ben Erdinç Dönmez.</h2>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                <!-- Kendi biyografinizi aşağıdaki alana yazabilirsiniz -->
+                                Burası <strong>Erdinç Dönmez</strong> için ayrılmış tanıtım alanıdır. Eğitim geçmişiniz, uzmanlık alanlarınız, verdiğiniz dersler ve öğrenciler için bu platformu neden oluşturduğunuzla ilgili kısa bir özet ekleyerek bu metni kolayca güncelleyebilirsiniz.
+                            </p>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Amacımız; öğrencilerin ders içeriklerine, proje şablonlarına ve güncel kaynaklara hızlı, sade ve mobil uyumlu bir arayüz üzerinden ücretsiz olarak ulaşabilmelerini sağlamaktır.
+                            </p>
+                        </div>
+
+                        <!-- Hızlı İstatistik / Bilgi Kutuları -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">6+</div>
+                                <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Ders & Kaynak Modülü</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="text-2xl font-extrabold text-purple-600 dark:text-purple-400">Açık</div>
+                                <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">GitHub Pages Altyapısı</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">%100</div>
+                                <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Mobil Uyumlu & Ücretsiz</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Öğrenciler İçin Kaynaklar / Dersler Bölümü -->
+        <section id="kaynaklar" class="py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Eğitim Materyalleri</h3>
+                        <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Öğrenciler İçin Kaynaklar & Dersler</h2>
+                    </div>
+
+                    <!-- Arama Kutusu -->
+                    <div class="relative w-full md:w-72">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"></path>
+                        </svg>
+                        <input
+                            id="searchInput"
+                            type="text"
+                            placeholder="Kaynak veya konu ara..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-shadow"
+                        >
+                    </div>
+                </div>
+
+                <!-- Kategori Filtre Butonları -->
+                <div id="filterButtons" class="flex flex-wrap gap-2 mb-8">
+                    <button data-category="Tümü" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all">Tümü</button>
+                    <button data-category="Web Geliştirme" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all">Web Geliştirme</button>
+                    <button data-category="Programlama" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all">Programlama</button>
+                    <button data-category="Ders Notları" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all">Ders Notları</button>
+                    <button data-category="Araçlar" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all">Araçlar</button>
+                </div>
+
+                <!-- Dinamik Kaynak Kartları Grid -->
+                <div id="resourcesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- JavaScript ile doldurulacaktır -->
+                </div>
+
+                <!-- Sonuç Bulunamadı Mesajı -->
+                <div id="noResults" class="hidden text-center py-12 px-4 rounded-2xl bg-slate-100 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700 mt-6">
+                    <p class="text-slate-600 dark:text-slate-400 font-medium">Aradığınız kriterlere uygun kaynak bulunamadı.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projeler / Duyurular Bölümü -->
+        <section id="projeler" class="py-16 sm:py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Güncel Akış</h3>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Projeler & Duyurular</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Duyuru / Proje Kartı 1 -->
+                    <article class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Duyuru</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">[Tarih Ekleyin]</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Projed Web Sitesi Yayında!</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Yeni dönem ders materyalleri, örnek kodlar ve öğrenci proje rehberleri artık <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs">projed.github.io/projed</code> adresinde düzenli olarak paylaşılacaktır.
+                        </p>
+                    </article>
+
+                    <!-- Duyuru / Proje Kartı 2 -->
+                    <article class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300">Proje</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">GitHub</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Öğrenci Örnek Proje Deposu</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Dönem içi geliştirilen web ve yazılım projelerinin başlangıç şablonlarını bu bölüme ekleyerek öğrencilerin kendi projelerini daha hızlı başlatmalarını sağlayabilirsiniz.
+                        </p>
+                    </article>
+
+                    <!-- Duyuru / Proje Kartı 3 -->
+                    <article class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">Etkinlik</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">[Tarih Ekleyin]</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Atölye ve Uygulama Saatleri</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Haftalık soru-cevap oturumları, ödev teslim tarihleri ve sınav hazırlık duyuruları için bu alanı kolayca güncelleyebilirsiniz.
+                        </p>
+                    </article>
+
+                    <!-- Duyuru / Proje Kartı 4 -->
+                    <article class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">Kaynak</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Sürekli Güncel</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Sınav ve Ödev Rehberi</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Projelerde dikkat edilmesi gereken kodlama standartları, rapor formatları ve teslim adımlarını burada listeleyebilirsiniz.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- İletişim Bölümü -->
+        <section id="iletisim" class="py-16 sm:py-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="p-8 sm:p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="text-center mb-8">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">İletişim</h3>
+                        <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-2">Bize Ulaşın</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">
+                            Sorularınız, proje önerileriniz veya ders içerikleriyle ilgili mesaj bırakabilirsiniz.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="overflow-hidden">
+                                <div class="text-xs text-slate-500 dark:text-slate-400">E-posta</div>
+                                <div class="text-sm font-semibold text-slate-900 dark:text-white truncate">[ornek@eposta.com]</div>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/projed" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div class="overflow-hidden">
+                                <div class="text-xs text-slate-500 dark:text-slate-400">GitHub</div>
+                                <div class="text-sm font-semibold text-slate-900 dark:text-white truncate">github.com/projed</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- İletişim Formu -->
+                    <form id="contactForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Ad Soyad</label>
+                                <input id="name" type="text" required placeholder="Adınız Soyadınız"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">E-posta</label>
+                                <input id="email" type="email" required placeholder="ornek@eposta.com"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Mesajınız</label>
+                            <textarea id="message" rows="4" required placeholder="Mesajınızı buraya yazın..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md transition-colors">
+                            Mesajı Gönder
+                        </button>
+                    </form>
+
+                    <!-- Form Bildirim Kutusu (alert() yerine) -->
+                    <div id="formFeedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm font-medium">
+                        Mesajınız alındı! (Not: Bu statik bir GitHub Pages sayfasıdır; formu aktif etmek için Formspree gibi bir servis bağlayabilirsiniz.)
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="py-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p>© <span id="year"></span> <strong>Projed</strong> · Erdinç Dönmez. Tüm hakları saklıdır.</p>
+            <a href="#anasayfa" class="hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition-colors">Yukarı Çık ↑</a>
+        </div>
+    </footer>
+
+    <!-- Uygulama JavaScript Kodları -->
+    <script>
+        // 1. Örnek Kaynak / Ders Verileri (Kendi link ve derslerinizi buradan kolayca düzenleyebilirsiniz)
+        const resourcesData = [
+            {
+                title: "HTML5 & Semantik Web Temelleri",
+                category: "Web Geliştirme",
+                level: "Başlangıç",
+                description: "Modern web sayfalarının iskeletini oluşturmak için temel HTML etiketleri ve iyi uygulama örnekleri.",
+                link: "#kaynaklar"
+            },
+            {
+                title: "CSS3 & Responsive Tasarım",
+                category: "Web Geliştirme",
+                level: "Başlangıç",
+                description: "Flexbox, Grid ve mobil uyumlu tasarım teknikleriyle her ekranda şık görünen arayüzler.",
+                link: "#kaynaklar"
+            },
+            {
+                title: "JavaScript ile Etkileşimli Sayfalar",
+                category: "Programlama",
+                level: "Orta",
+                description: "DOM manipülasyonu, olay yönetimi ve dinamik veri filtreleme üzerine uygulamalı örnekler.",
+                link: "#kaynaklar"
+            },
+            {
+                title: "Algoritma ve Akış Şemaları",
+                category: "Programlama",
+                level: "Başlangıç",
+                description: "Problem çözme becerilerini geliştirmek için temel algoritma yapıları ve çözümlü sorular.",
+                link: "#kaynaklar"
+            },
+            {
+                title: "Dönem İçi Ders Notları Paketi",
+                category: "Ders Notları",
+                level: "Tümü",
+                description: "Haftalık konu özetleri, sunum dosyaları ve sınavlara hazırlık için özenle hazırlanmış notlar.",
+                link: "#kaynaklar"
+            },
+            {
+                title: "Git & GitHub Pages Kullanım Rehberi",
+                category: "Araçlar",
+                level: "Başlangıç",
+                description: "Kodlarınızı GitHub'da nasıl saklayacağınızı ve ücretsiz web sitesi yayınlamayı adım adım öğrenin.",
+                link: "#kaynaklar"
+            }
+        ];
+
+        // DOM Elemanları
+        const resourcesGrid = document.getElementById('resourcesGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const noResults = document.getElementById('noResults');
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const contactForm = document.getElementById('contactForm');
+        const formFeedback = document.getElementById('formFeedback');
+        const yearSpan = document.getElementById('year');
+
+        let activeCategory = 'Tümü';
+
+        // Yıl bilgisini otomatik güncelle
+        yearSpan.textContent = new Date().getFullYear();
+
+        // 2. Koyu / Açık Tema (Dark/Light Mode) Yönetimi
+        function updateThemeIcons(isDark) {
+            if (isDark) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        // Sayfa açılışında kayıtlı temayı veya sistem tercihini kontrol et
+        const savedTheme = localStorage.getItem('projed-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            document.documentElement.classList.add('dark');
+            updateThemeIcons(true);
+        } else {
+            updateThemeIcons(false);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('projed-theme', isDark ? 'dark' : 'light');
+            updateThemeIcons(isDark);
+        });
+
+        // 3. Mobil Menü Açma/Kapama
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 4. Kaynak Kartlarını Oluşturma ve Filtreleme
+        function renderResources() {
+            const query = searchInput.value.trim().toLowerCase();
+
+            const filtered = resourcesData.filter(item => {
+                const matchesCategory = activeCategory === 'Tümü' || item.category === activeCategory;
+                const matchesQuery =
+                    item.title.toLowerCase().includes(query) ||
+                    item.description.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query);
+                return matchesCategory && matchesQuery;
+            });
+
+            resourcesGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-400 shadow-sm hover:shadow-md transition-all';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
+                                ${item.category}
+                            </span>
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                                ${item.level}
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                            ${item.title}
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                            ${item.description}
+                        </p>
+                    </div>
+                    <a href="${item.link}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                        Kaynağı İncele
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </a>
+                `;
+                resourcesGrid.appendChild(card);
+            });
+        }
+
+        // Kategori Buton Tıklamaları
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeCategory = btn.getAttribute('data-category');
+
+                filterButtons.forEach(b => {
+                    b.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all';
+                });
+
+                btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all';
+                renderResources();
+            });
+        });
+
+        // Canlı Arama
+        searchInput.addEventListener('input', renderResources);
+
+        // İlk yüklemede kartları çiz
+        renderResources();
+
+        // 5. İletişim Formu Gönderimi (alert() kullanmadan bildirim)
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formFeedback.classList.remove('hidden');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
